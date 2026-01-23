@@ -14,6 +14,8 @@ interface AuthContextType extends AuthState {
   deleteFloorPlan: (id: string) => void;
   loadFloorPlan: (id: string) => FloorPlanRecord | undefined;
   addHistoryEntry: (type: HistoryEntry['type'], floorPlanId: string, floorPlanName: string, details?: string) => void;
+  geminiApiKey: string;
+  setGeminiApiKey: (key: string) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -26,6 +28,7 @@ const USERS_KEY = 'archiview_users';
 const CURRENT_USER_KEY = 'archiview_current_user';
 const FLOOR_PLANS_KEY = 'archiview_floor_plans';
 const HISTORY_KEY = 'archiview_history';
+const GEMINI_API_KEY = 'archiview_gemini_api_key';
 
 const loadUserDataFromStorage = (userId: string) => {
   const allFloorPlans: Record<string, FloorPlanRecord[]> = JSON.parse(
@@ -76,6 +79,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [authState, setAuthState] = useState<AuthState>(initialState.authState);
   const [floorPlans, setFloorPlans] = useState<FloorPlanRecord[]>(initialState.floorPlans);
   const [history, setHistory] = useState<HistoryEntry[]>(initialState.history);
+  const [geminiApiKey, setGeminiApiKeyState] = useState<string>(
+    () => localStorage.getItem(GEMINI_API_KEY) || ''
+  );
+
+  const setGeminiApiKey = (key: string) => {
+    localStorage.setItem(GEMINI_API_KEY, key);
+    setGeminiApiKeyState(key);
+  };
 
   const loadUserData = (userId: string) => {
     const userData = loadUserDataFromStorage(userId);
@@ -278,6 +289,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         deleteFloorPlan,
         loadFloorPlan,
         addHistoryEntry,
+        geminiApiKey,
+        setGeminiApiKey,
       }}
     >
       {children}

@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom';
+import { FiStar, FiEdit, FiHome, FiPlay, FiSave, FiEdit3, FiZap, FiDatabase, FiCode, FiUsers, FiCommand, FiTool } from 'react-icons/fi';
 import Navbar from '../components/Navbar';
 import './About.css';
 
@@ -22,14 +23,14 @@ export default function About() {
       </section>
 
       <section className="about-section">
-        <h2>✨ Key Features</h2>
+        <h2><FiStar /> Key Features</h2>
         <p>
           Everything you need to design and visualize your perfect space
         </p>
 
         <div className="features-grid">
           <div className="feature-card">
-            <div className="feature-icon">🖊️</div>
+            <div className="feature-icon"><FiEdit /></div>
             <h3>Intuitive 2D Editor</h3>
             <p>
               Draw walls with simple click and drag. Add doors and windows with precision.
@@ -38,7 +39,7 @@ export default function About() {
           </div>
 
           <div className="feature-card">
-            <div className="feature-icon">🛋️</div>
+            <div className="feature-icon"><FiHome /></div>
             <h3>Rich Furniture Library</h3>
             <p>
               Choose from over 15 furniture types including beds, sofas, tables, kitchens,
@@ -47,7 +48,7 @@ export default function About() {
           </div>
 
           <div className="feature-card">
-            <div className="feature-icon">🎮</div>
+            <div className="feature-icon"><FiPlay /></div>
             <h3>Real-time 3D View</h3>
             <p>
               Switch instantly to 3D mode to see your design come to life. Use orbit
@@ -56,7 +57,7 @@ export default function About() {
           </div>
 
           <div className="feature-card">
-            <div className="feature-icon">💾</div>
+            <div className="feature-icon"><FiSave /></div>
             <h3>Save & Export</h3>
             <p>
               Save your projects to the cloud automatically. Export as JSON to share
@@ -65,7 +66,7 @@ export default function About() {
           </div>
 
           <div className="feature-card">
-            <div className="feature-icon">🎨</div>
+            <div className="feature-icon"><FiEdit3 /></div>
             <h3>Theme Options</h3>
             <p>
               Work comfortably day or night with our beautiful light and dark themes
@@ -74,7 +75,7 @@ export default function About() {
           </div>
 
           <div className="feature-card">
-            <div className="feature-icon">📱</div>
+            <div className="feature-icon"><FiZap /></div>
             <h3>Responsive Design</h3>
             <p>
               Access your projects from any device. ArchiView works seamlessly on
@@ -85,7 +86,7 @@ export default function About() {
       </section>
 
       <section className="about-section how-it-works">
-        <h2>🚀 How It Works</h2>
+        <h2><FiZap /> How It Works</h2>
         <p>Create your dream space in just a few simple steps</p>
 
         <div className="steps-container">
@@ -147,7 +148,7 @@ export default function About() {
       </section>
 
       <section className="about-section">
-        <h2>⌨️ Keyboard Shortcuts</h2>
+        <h2><FiCommand /> Keyboard Shortcuts</h2>
         <p>Work faster with these handy keyboard shortcuts</p>
 
         <div className="shortcuts-grid">
@@ -203,18 +204,18 @@ export default function About() {
       </section>
 
       <section className="about-section">
-        <h2>🛠️ Built With</h2>
+        <h2><FiTool /> Built With</h2>
         <p>Powered by modern web technologies</p>
 
         <div className="tech-grid">
-          <div className="tech-badge">⚛️ React 19</div>
-          <div className="tech-badge">📘 TypeScript</div>
-          <div className="tech-badge">🎨 Three.js</div>
-          <div className="tech-badge">🧊 React Three Fiber</div>
-          <div className="tech-badge">✨ React Three Drei</div>
-          <div className="tech-badge">⚡ Vite</div>
-          <div className="tech-badge">🛣️ React Router</div>
-          <div className="tech-badge">💾 LocalStorage</div>
+          <div className="tech-badge"><FiCode /> React 19</div>
+          <div className="tech-badge"><FiDatabase /> TypeScript</div>
+          <div className="tech-badge"><FiEdit3 /> Three.js</div>
+          <div className="tech-badge"><FiZap /> React Three Fiber</div>
+          <div className="tech-badge"><FiStar /> React Three Drei</div>
+          <div className="tech-badge"><FiZap /> Vite</div>
+          <div className="tech-badge"><FiHome /> React Router</div>
+          <div className="tech-badge"><FiSave /> LocalStorage</div>
         </div>
       </section>
 
@@ -226,17 +227,17 @@ export default function About() {
         </p>
         <div className="contact-links">
           <Link to="/playground" className="contact-link">
-            <span>🎨</span> Open Playground
+            <FiEdit3 /> Open Playground
           </Link>
           <Link to="/home" className="contact-link">
-            <span>🏠</span> Go to Home
+            <FiHome /> Go to Home
           </Link>
         </div>
       </section>
 
       <footer className="about-footer">
         <p>© 2025 ArchiView. All rights reserved.</p>
-        <p>Made with ❤️ for architects and designers everywhere.</p>
+        <p>Made with <FiUsers /> for architects and designers everywhere.</p>
       </footer>
     </div>
   );

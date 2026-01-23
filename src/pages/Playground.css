@@ -1,9 +1,10 @@
 .playground-page {
-  min-height: 100vh;
+  height: 100vh;
   padding-top: 64px;
   background: var(--bg-primary);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 /* Editor Header */
