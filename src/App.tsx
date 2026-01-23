@@ -1,122 +1,124 @@
-import { useState, useCallback } from 'react';
-import FloorPlanEditor from './components/FloorPlanEditor';
-import Scene3D from './components/Scene3D';
-import type { FloorPlan } from './types/floorplan';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
 import { useTheme } from './context/ThemeContext';
+import Landing from './pages/Landing';
+import Home from './pages/Home';
+import Playground from './pages/Playground';
+import History from './pages/History';
+import Settings from './pages/Settings';
+import About from './pages/About';
 import './App.css';
 
-const initialFloorPlan: FloorPlan = {
-  walls: [],
-  doors: [],
-  windows: [],
-  rooms: [],
-  furniture: [],
-  gridSize: 20,
-  scale: 50, // 50 pixels per meter
-};
+// Protected Route wrapper
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, isLoading } = useAuth();
 
-function App() {
-  const [floorPlan, setFloorPlan] = useState<FloorPlan>(initialFloorPlan);
-  const [viewMode, setViewMode] = useState<'editor' | '3d'>('editor');
-  const [controlMode, setControlMode] = useState<'orbit' | 'firstPerson'>('orbit');
-  const { theme, toggleTheme } = useTheme();
+  if (isLoading) {
+    return (
+      <div className="loading-screen">
+        <div className="loading-spinner"></div>
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
-  const handleFloorPlanChange = useCallback((newPlan: FloorPlan) => {
-    setFloorPlan(newPlan);
-  }, []);
+  if (!isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
 
-  const exportFloorPlan = () => {
-    const dataStr = JSON.stringify(floorPlan, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'floor-plan.json';
-    link.click();
-    URL.revokeObjectURL(url);
-  };
+  return <>{children}</>;
+}
 
-  const importFloorPlan = () => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.json';
-    input.onchange = (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          try {
-            const plan = JSON.parse(event.target?.result as string);
-            setFloorPlan(plan);
-          } catch (err) {
-            alert('Invalid floor plan file');
-          }
-        };
-        reader.readAsText(file);
-      }
-    };
-    input.click();
-  };
+// Public Route - redirect to home if already authenticated
+function PublicRoute({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="loading-screen">
+        <div className="loading-spinner"></div>
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/home" replace />;
+  }
+
+  return <>{children}</>;
+}
+
+function AppContent() {
+  const { theme } = useTheme();
 
   return (
     <div className={`app ${theme}`}>
-      <header className="app-header">
-        <div className="logo">
-          <span className="logo-icon">🏠</span>
-          <h1>ArchiView</h1>
-        </div>
-        <nav className="nav-tabs">
-          <button
-            className={`nav-tab ${viewMode === 'editor' ? 'active' : ''}`}
-            onClick={() => setViewMode('editor')}
-          >
-            <span>✏️</span>
-            2D Editor
-          </button>
-          <button
-            className={`nav-tab ${viewMode === '3d' ? 'active' : ''}`}
-            onClick={() => setViewMode('3d')}
-          >
-            <span>🎮</span>
-            3D View
-          </button>
-        </nav>
-        <div className="header-actions">
-          {viewMode === '3d' && (
-            <div className="control-toggle">
-              <button
-                className={`toggle-btn ${controlMode === 'orbit' ? 'active' : ''}`}
-                onClick={() => setControlMode('orbit')}
-              >
-                🔄 Orbit
-              </button>
-              <button
-                className={`toggle-btn ${controlMode === 'firstPerson' ? 'active' : ''}`}
-                onClick={() => setControlMode('firstPerson')}
-              >
-                🚶 Walk
-              </button>
-            </div>
-          )}
-          <button className="action-btn theme-toggle" onClick={toggleTheme} title="Toggle Theme">
-            {theme === 'light' ? '🌙' : '☀️'}
-          </button>
-          <button className="action-btn" onClick={importFloorPlan}>
-            📂 Import
-          </button>
-          <button className="action-btn" onClick={exportFloorPlan}>
-            💾 Export
-          </button>
-        </div>
-      </header>
-      <main className="app-main">
-        {viewMode === 'editor' ? (
-          <FloorPlanEditor floorPlan={floorPlan} onChange={handleFloorPlanChange} theme={theme} />
-        ) : (
-          <Scene3D floorPlan={floorPlan} viewMode={controlMode} onChange={handleFloorPlanChange} theme={theme} />
-        )}
-      </main>
+      <Routes>
+        {/* Public Routes */}
+        <Route
+          path="/"
+          element={
+            <PublicRoute>
+              <Landing />
+            </PublicRoute>
+          }
+        />
+
+        {/* Protected Routes */}
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/playground"
+          element={
+            <ProtectedRoute>
+              <Playground />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/history"
+          element={
+            <ProtectedRoute>
+              <History />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <ProtectedRoute>
+              <About />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Catch all - redirect to landing */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 
