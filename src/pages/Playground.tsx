@@ -1,10 +1,12 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { FiEdit3, FiSave } from 'react-icons/fi';
 import FloorPlanEditor from '../components/FloorPlanEditor';
 import Scene3D from '../components/Scene3D';
 import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { analyzeFloorPlanImage, createSimpleFloorPlan } from '../services/floorPlanAnalyzer';
 import type { FloorPlan } from '../types/floorplan';
 import './Playground.css';
 
@@ -22,7 +24,7 @@ export default function Playground() {
   const location = useLocation();
   const navigate = useNavigate();
   const { theme } = useTheme();
-  const { saveFloorPlan, loadFloorPlan, addHistoryEntry } = useAuth();
+  const { saveFloorPlan, loadFloorPlan, addHistoryEntry, geminiApiKey } = useAuth();
 
   const [floorPlan, setFloorPlan] = useState<FloorPlan>(initialFloorPlan);
   const [viewMode, setViewMode] = useState<'editor' | '3d'>('editor');
@@ -32,6 +34,58 @@ export default function Playground() {
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [currentProjectId, setCurrentProjectId] = useState<string | null>(null);
   const [shouldOpenImport, setShouldOpenImport] = useState(false);
+  const [_isAnalyzing, setIsAnalyzing] = useState(false);
+  const [_analyzeError, setAnalyzeError] = useState<string | null>(null);
+
+  // Process image with AI
+  const processImageWithAI = async (dataUrl: string, width: number, height: number, fileName: string) => {
+    setIsAnalyzing(true);
+    setAnalyzeError(null);
+
+    try {
+      if (!geminiApiKey) {
+        throw new Error('Please add your Gemini API key in Settings to use AI analysis.');
+      }
+
+      const analyzedPlan = await analyzeFloorPlanImage(dataUrl, geminiApiKey, width, height);
+
+      // Keep background image for reference while editing
+      analyzedPlan.backgroundImage = {
+        dataUrl,
+        width,
+        height,
+        opacity: 0.3,
+        position: { x: 0, y: 0 },
+        scale: 1,
+      };
+
+      setFloorPlan(analyzedPlan);
+      setProjectName(fileName.replace(/\.[^/.]+$/, ''));
+      setCurrentProjectId(null);
+      setHasUnsavedChanges(true);
+      setViewMode('3d'); // Switch to 3D view to show the result
+    } catch (error) {
+      console.error('AI analysis failed:', error);
+      setAnalyzeError(error instanceof Error ? error.message : 'Analysis failed');
+
+      // Fallback: create simple floor plan with background
+      const simplePlan = createSimpleFloorPlan(width, height);
+      simplePlan.backgroundImage = {
+        dataUrl,
+        width,
+        height,
+        opacity: 0.5,
+        position: { x: 0, y: 0 },
+        scale: 1,
+      };
+      setFloorPlan(simplePlan);
+      setProjectName(fileName.replace(/\.[^/.]+$/, ''));
+      setCurrentProjectId(null);
+      setHasUnsavedChanges(true);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
 
   // Handle import trigger after render
   useEffect(() => {
@@ -39,28 +93,45 @@ export default function Playground() {
       setShouldOpenImport(false);
       const input = document.createElement('input');
       input.type = 'file';
-      input.accept = '.json';
+      input.accept = '.json,.jpg,.jpeg,.png,.gif,.webp';
       input.onchange = (e) => {
         const file = (e.target as HTMLInputElement).files?.[0];
         if (file) {
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            try {
-              const plan = JSON.parse(event.target?.result as string);
-              setFloorPlan(plan);
-              setProjectName(file.name.replace('.json', ''));
-              setCurrentProjectId(null);
-              setHasUnsavedChanges(true);
-            } catch {
-              alert('Invalid floor plan file');
-            }
-          };
-          reader.readAsText(file);
+          const isImage = file.type.startsWith('image/');
+
+          if (isImage) {
+            // Handle image import with AI analysis
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              const dataUrl = event.target?.result as string;
+              const img = new Image();
+              img.onload = () => {
+                processImageWithAI(dataUrl, img.width, img.height, file.name);
+              };
+              img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+          } else {
+            // Handle JSON import
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              try {
+                const plan = JSON.parse(event.target?.result as string);
+                setFloorPlan(plan);
+                setProjectName(file.name.replace('.json', ''));
+                setCurrentProjectId(null);
+                setHasUnsavedChanges(true);
+              } catch {
+                alert('Invalid floor plan file');
+              }
+            };
+            reader.readAsText(file);
+          }
         }
       };
       input.click();
     }
-  }, [shouldOpenImport]);
+  }, [shouldOpenImport, geminiApiKey]);
 
   // Load project from state if navigating from another page
   useEffect(() => {
@@ -120,23 +191,54 @@ export default function Playground() {
   const handleImport = () => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.json';
+    input.accept = '.json,.jpg,.jpeg,.png,.gif,.webp';
     input.onchange = (e) => {
       const file = (e.target as HTMLInputElement).files?.[0];
       if (file) {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          try {
-            const plan = JSON.parse(event.target?.result as string);
-            setFloorPlan(plan);
-            setProjectName(file.name.replace('.json', ''));
-            setCurrentProjectId(null);
-            setHasUnsavedChanges(true);
-          } catch {
-            alert('Invalid floor plan file');
-          }
-        };
-        reader.readAsText(file);
+        const isImage = file.type.startsWith('image/');
+
+        if (isImage) {
+          // Handle image import as background reference
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const dataUrl = event.target?.result as string;
+            const img = new Image();
+            img.onload = () => {
+              const newFloorPlan: FloorPlan = {
+                ...initialFloorPlan,
+                backgroundImage: {
+                  dataUrl,
+                  width: img.width,
+                  height: img.height,
+                  opacity: 0.5,
+                  position: { x: 0, y: 0 },
+                  scale: 1,
+                },
+              };
+              setFloorPlan(newFloorPlan);
+              setProjectName(file.name.replace(/\.[^/.]+$/, ''));
+              setCurrentProjectId(null);
+              setHasUnsavedChanges(true);
+            };
+            img.src = dataUrl;
+          };
+          reader.readAsDataURL(file);
+        } else {
+          // Handle JSON import
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            try {
+              const plan = JSON.parse(event.target?.result as string);
+              setFloorPlan(plan);
+              setProjectName(file.name.replace('.json', ''));
+              setCurrentProjectId(null);
+              setHasUnsavedChanges(true);
+            } catch {
+              alert('Invalid floor plan file');
+            }
+          };
+          reader.readAsText(file);
+        }
       }
     };
     input.click();
@@ -160,7 +262,7 @@ export default function Playground() {
 
       <div className="editor-header">
         <div className="editor-title">
-          <span>🎨</span>
+          <FiEdit3 />
           <input
             type="text"
             className="project-name-input"
@@ -226,7 +328,7 @@ export default function Playground() {
             <span>Clear</span>
           </button>
           <button className="editor-btn primary" onClick={() => setShowSaveModal(true)}>
-            <span>💾</span>
+            <FiSave />
             <span>Save</span>
           </button>
         </div>
@@ -252,7 +354,7 @@ export default function Playground() {
       {showSaveModal && (
         <div className="save-modal-overlay" onClick={() => setShowSaveModal(false)}>
           <div className="save-modal" onClick={(e) => e.stopPropagation()}>
-            <h3>💾 Save Project</h3>
+            <h3><FiSave /> Save Project</h3>
             <input
               type="text"
               value={projectName}

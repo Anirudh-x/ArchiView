@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { FiCheck, FiX, FiEdit3, FiMoon, FiSave, FiSettings, FiSun } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import Navbar from '../components/Navbar';
 import './Settings.css';
 
 export default function Settings() {
-  const { user, updateUser, changePassword } = useAuth();
+  const { user, updateUser, changePassword, geminiApiKey, setGeminiApiKey } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
   const [username, setUsername] = useState(user?.username || '');
@@ -14,6 +15,8 @@ export default function Settings() {
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [apiKey, setApiKey] = useState(geminiApiKey);
+  const [showApiKey, setShowApiKey] = useState(false);
 
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -92,13 +95,13 @@ export default function Settings() {
 
       <div className="settings-content">
         <div className="settings-header">
-          <h1>⚙️ Settings</h1>
+          <h1><FiSettings /> Settings</h1>
           <p>Manage your account settings and preferences</p>
         </div>
 
         {message && (
           <div className={`settings-message ${message.type}`}>
-            {message.type === 'success' ? '✓' : '✕'} {message.text}
+            {message.type === 'success' ? <FiCheck /> : <FiX />} {message.text}
           </div>
         )}
 
@@ -148,7 +151,7 @@ export default function Settings() {
                   className="settings-btn settings-btn-primary"
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Saving...' : '💾 Save Changes'}
+                  {isLoading ? 'Saving...' : <><FiSave /> Save Changes</>}
                 </button>
               </div>
             </form>
@@ -245,7 +248,7 @@ export default function Settings() {
         {/* Appearance Section */}
         <div className="settings-section">
           <div className="settings-section-header">
-            <span className="settings-section-icon">🎨</span>
+            <FiEdit3 />
             <h2>Appearance</h2>
           </div>
           <div className="settings-section-body">
@@ -259,15 +262,69 @@ export default function Settings() {
                   className={`theme-option ${theme === 'light' ? 'active' : ''}`}
                   onClick={() => theme !== 'light' && toggleTheme()}
                 >
-                  ☀️ Light
+                  <FiSun /> Light
                 </button>
                 <button
                   className={`theme-option ${theme === 'dark' ? 'active' : ''}`}
                   onClick={() => theme !== 'dark' && toggleTheme()}
                 >
-                  🌙 Dark
+                  <FiMoon /> Dark
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* AI Integration Section */}
+        <div className="settings-section">
+          <div className="settings-section-header">
+            <span className="settings-section-icon">🤖</span>
+            <h2>AI Integration</h2>
+          </div>
+          <div className="settings-section-body">
+            <div className="settings-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+              <div className="settings-row-info" style={{ marginBottom: '1rem' }}>
+                <h3>Google Gemini API Key</h3>
+                <p>Required for AI-powered floor plan analysis from images</p>
+              </div>
+              <div className="api-key-input-wrapper">
+                <input
+                  type={showApiKey ? 'text' : 'password'}
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  placeholder="Enter your Gemini API key..."
+                  className="api-key-input"
+                />
+                <button
+                  type="button"
+                  className="api-key-toggle"
+                  onClick={() => setShowApiKey(!showApiKey)}
+                >
+                  {showApiKey ? '🙈' : '👁️'}
+                </button>
+              </div>
+              <div className="btn-group" style={{ marginTop: '1rem' }}>
+                <button
+                  className="settings-btn settings-btn-primary"
+                  onClick={() => {
+                    setGeminiApiKey(apiKey);
+                    setMessage({ type: 'success', text: 'API key saved successfully!' });
+                  }}
+                >
+                  <FiSave /> Save API Key
+                </button>
+                <a
+                  href="https://aistudio.google.com/app/apikey"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="settings-btn settings-btn-secondary"
+                >
+                  🔑 Get API Key
+                </a>
+              </div>
+              <p className="form-help" style={{ marginTop: '0.5rem' }}>
+                Get your free API key from Google AI Studio. The key is stored locally and never sent to our servers.
+              </p>
             </div>
           </div>
         </div>

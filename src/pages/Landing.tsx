@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { FiCheck, FiStar, FiHome, FiEdit3, FiGlobe, FiSave, FiTarget, FiMoon, FiHeart } from 'react-icons/fi';
 import './Landing.css';
 
 export default function Landing() {
@@ -75,15 +76,15 @@ export default function Landing() {
             </p>
             <div className="hero-features">
               <div className="feature-item">
-                <div className="feature-icon">✓</div>
+                <div className="feature-icon"><FiCheck /></div>
                 <span>2D Floor Plans</span>
               </div>
               <div className="feature-item">
-                <div className="feature-icon">✓</div>
+                <div className="feature-icon"><FiCheck /></div>
                 <span>3D Visualization</span>
               </div>
               <div className="feature-item">
-                <div className="feature-icon">✓</div>
+                <div className="feature-icon"><FiCheck /></div>
                 <span>Furniture Library</span>
               </div>
             </div>
@@ -109,7 +110,7 @@ export default function Landing() {
                   <div className="furniture-preview table"></div>
                 </div>
               </div>
-              <div className="preview-badge">✨ Real-time Preview</div>
+              <div className="preview-badge"><FiStar /> Real-time Preview</div>
             </div>
           </div>
 
@@ -256,32 +257,32 @@ export default function Landing() {
         <h2>Why Choose ArchiView?</h2>
         <div className="features-grid">
           <div className="feature-card">
-            <div className="feature-card-icon">🏠</div>
+            <div className="feature-card-icon"><FiHome /></div>
             <h3>Intuitive 2D Editor</h3>
             <p>Draw walls, add doors and windows with simple click and drag. Our smart tools make floor plan creation effortless.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-card-icon">🎨</div>
+            <div className="feature-card-icon"><FiEdit3 /></div>
             <h3>Rich Furniture Library</h3>
             <p>Choose from beds, sofas, tables, kitchens, and more. Drag and drop to furnish your space instantly.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-card-icon">🌐</div>
+            <div className="feature-card-icon"><FiGlobe /></div>
             <h3>Real-time 3D View</h3>
             <p>See your design come to life in 3D. Walk through your space with orbit or first-person controls.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-card-icon">💾</div>
+            <div className="feature-card-icon"><FiSave /></div>
             <h3>Save & Export</h3>
             <p>Save your projects to the cloud. Export as JSON to share or continue editing later.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-card-icon">🎯</div>
+            <div className="feature-card-icon"><FiTarget /></div>
             <h3>Precision Tools</h3>
             <p>Grid snapping, measurement tools, and precise rotation controls for professional results.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-card-icon">🌙</div>
+            <div className="feature-card-icon"><FiMoon /></div>
             <h3>Dark & Light Themes</h3>
             <p>Work comfortably day or night with our beautiful theme options that adapt to your preference.</p>
           </div>
@@ -289,7 +290,7 @@ export default function Landing() {
       </section>
 
       <footer className="landing-footer">
-        <p>© 2025 ArchiView. Crafted with ❤️ for architects and designers.</p>
+        <p>© 2025 ArchiView. Crafted with <FiHeart /> for architects and designers.</p>
       </footer>
     </div>
   );

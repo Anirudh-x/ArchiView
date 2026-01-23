@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { FiEdit3, FiList, FiFolder, FiEdit, FiUpload, FiCalendar, FiHome } from 'react-icons/fi';
 import Navbar from '../components/Navbar';
 import './Home.css';
 
@@ -36,11 +37,11 @@ export default function Home() {
           </p>
           <div className="home-hero-actions">
             <Link to="/playground" className="hero-btn hero-btn-primary">
-              <span>🎨</span>
+              <FiEdit3 />
               Open Playground
             </Link>
             <Link to="/history" className="hero-btn hero-btn-secondary">
-              <span>📋</span>
+              <FiList />
               View All Projects
             </Link>
           </div>
@@ -49,22 +50,22 @@ export default function Home() {
 
       <section className="quick-stats">
         <div className="stat-card">
-          <div className="stat-card-icon">📁</div>
+          <div className="stat-card-icon"><FiFolder /></div>
           <span className="stat-card-value">{floorPlans.length}</span>
           <span className="stat-card-label">Total Projects</span>
         </div>
         <div className="stat-card">
-          <div className="stat-card-icon">✏️</div>
+          <div className="stat-card-icon"><FiEdit /></div>
           <span className="stat-card-value">{totalEdits}</span>
           <span className="stat-card-label">Total Edits</span>
         </div>
         <div className="stat-card">
-          <div className="stat-card-icon">📤</div>
+          <div className="stat-card-icon"><FiUpload /></div>
           <span className="stat-card-value">{totalExports}</span>
           <span className="stat-card-label">Exports</span>
         </div>
         <div className="stat-card">
-          <div className="stat-card-icon">📅</div>
+          <div className="stat-card-icon"><FiCalendar /></div>
           <span className="stat-card-value">
             {user?.createdAt ? formatDate(user.createdAt) : 'N/A'}
           </span>
@@ -74,7 +75,7 @@ export default function Home() {
 
       <section className="recent-projects">
         <div className="section-header">
-          <h2>📁 Recent Projects</h2>
+          <h2><FiFolder /> Recent Projects</h2>
           {floorPlans.length > 0 && (
             <Link to="/history" className="view-all-link">
               View all →
@@ -90,7 +91,7 @@ export default function Home() {
                 className="project-card"
                 onClick={() => navigate('/playground', { state: { loadProjectId: project.id } })}
               >
-                <div className="project-thumbnail">🏠</div>
+                <div className="project-thumbnail"><FiHome /></div>
                 <div className="project-info">
                   <h3>{project.name}</h3>
                   <p>Updated {formatDate(project.updatedAt)}</p>

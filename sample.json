@@ -1,0 +1,245 @@
+{
+  "walls": [
+    {
+      "id": "wall-1",
+      "start": { "x": 100, "y": 100 },
+      "end": { "x": 500, "y": 100 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-2",
+      "start": { "x": 500, "y": 100 },
+      "end": { "x": 500, "y": 400 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-3",
+      "start": { "x": 500, "y": 400 },
+      "end": { "x": 100, "y": 400 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-4",
+      "start": { "x": 100, "y": 400 },
+      "end": { "x": 100, "y": 100 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-5",
+      "start": { "x": 300, "y": 100 },
+      "end": { "x": 300, "y": 280 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-6",
+      "start": { "x": 500, "y": 400 },
+      "end": { "x": 700, "y": 400 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-7",
+      "start": { "x": 700, "y": 400 },
+      "end": { "x": 700, "y": 200 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    },
+    {
+      "id": "wall-8",
+      "start": { "x": 700, "y": 200 },
+      "end": { "x": 500, "y": 200 },
+      "height": 2.8,
+      "thickness": 0.2,
+      "color": "#e0e0e0"
+    }
+  ],
+  "doors": [
+    {
+      "id": "door-1",
+      "position": { "x": 300, "y": 330 },
+      "width": 1.0,
+      "height": 2.1,
+      "wallId": "wall-5",
+      "rotation": 0
+    },
+    {
+      "id": "door-2",
+      "position": { "x": 500, "y": 300 },
+      "width": 1.0,
+      "height": 2.1,
+      "wallId": "wall-8",
+      "rotation": 90
+    }
+  ],
+  "windows": [
+    {
+      "id": "window-1",
+      "position": { "x": 200, "y": 100 },
+      "width": 1.2,
+      "height": 1.4,
+      "wallId": "wall-1",
+      "elevation": 0.9
+    },
+    {
+      "id": "window-2",
+      "position": { "x": 400, "y": 100 },
+      "width": 1.2,
+      "height": 1.4,
+      "wallId": "wall-1",
+      "elevation": 0.9
+    },
+    {
+      "id": "window-3",
+      "position": { "x": 100, "y": 250 },
+      "width": 1.0,
+      "height": 1.2,
+      "wallId": "wall-4",
+      "elevation": 1.0
+    },
+    {
+      "id": "window-4",
+      "position": { "x": 600, "y": 400 },
+      "width": 1.0,
+      "height": 1.2,
+      "wallId": "wall-6",
+      "elevation": 0.9
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-1",
+      "name": "Living Room",
+      "walls": ["wall-1", "wall-5", "wall-3", "wall-4"],
+      "floorColor": "#f5f5dc",
+      "ceilingColor": "#ffffff"
+    },
+    {
+      "id": "room-2",
+      "name": "Bedroom",
+      "walls": ["wall-1", "wall-2", "wall-8", "wall-5"],
+      "floorColor": "#deb887",
+      "ceilingColor": "#ffffff"
+    },
+    {
+      "id": "room-3",
+      "name": "Bathroom",
+      "walls": ["wall-6", "wall-7", "wall-8", "wall-2"],
+      "floorColor": "#b0c4de",
+      "ceilingColor": "#ffffff"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "furniture-1",
+      "type": "sofa",
+      "position": { "x": 180, "y": 320 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-2",
+      "type": "tv",
+      "position": { "x": 180, "y": 150 },
+      "rotation": 180,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-3",
+      "type": "table",
+      "position": { "x": 180, "y": 240 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-4",
+      "type": "lamp",
+      "position": { "x": 130, "y": 370 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-5",
+      "type": "plant",
+      "position": { "x": 270, "y": 370 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-6",
+      "type": "bed",
+      "position": { "x": 400, "y": 180 },
+      "rotation": 90,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-7",
+      "type": "desk",
+      "position": { "x": 340, "y": 350 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-8",
+      "type": "chair",
+      "position": { "x": 340, "y": 300 },
+      "rotation": 180,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-9",
+      "type": "bookshelf",
+      "position": { "x": 470, "y": 350 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-10",
+      "type": "toilet",
+      "position": { "x": 600, "y": 350 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-11",
+      "type": "sink",
+      "position": { "x": 670, "y": 350 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-12",
+      "type": "bathtub",
+      "position": { "x": 630, "y": 250 },
+      "rotation": 90,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    },
+    {
+      "id": "furniture-13",
+      "type": "rug",
+      "position": { "x": 180, "y": 280 },
+      "rotation": 0,
+      "scale": { "x": 1.5, "y": 1.5, "z": 1 }
+    },
+    {
+      "id": "furniture-14",
+      "type": "cabinet",
+      "position": { "x": 470, "y": 130 },
+      "rotation": 0,
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    }
+  ],
+  "gridSize": 20,
+  "scale": 50
+}

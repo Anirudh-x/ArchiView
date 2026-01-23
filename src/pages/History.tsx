@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { FiEdit3, FiCalendar, FiRefreshCw, FiDownload, FiFolder, FiBarChart } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import './History.css';
@@ -122,21 +123,21 @@ export default function History() {
                     <div className="project-body">
                       <h3>{project.name}</h3>
                       <div className="project-meta">
-                        <span>📅 Created: {formatDate(project.createdAt)}</span>
-                        <span>🔄 Updated: {getRelativeTime(project.updatedAt)}</span>
+                        <span><FiCalendar /> Created: {formatDate(project.createdAt)}</span>
+                        <span><FiRefreshCw /> Updated: {getRelativeTime(project.updatedAt)}</span>
                       </div>
                       <div className="project-actions">
                         <button
                           className="project-btn project-btn-primary"
                           onClick={() => handleOpenProject(project.id)}
                         >
-                          <span>🎨</span> Open
+                          <FiEdit3 /> Open
                         </button>
                         <button
                           className="project-btn project-btn-secondary"
                           onClick={() => handleExportProject(project)}
                         >
-                          <span>📤</span> Export
+                          <FiDownload /> Export
                         </button>
                         <button
                           className="project-btn project-btn-danger"
@@ -151,11 +152,11 @@ export default function History() {
               </div>
             ) : (
               <div className="empty-state">
-                <div className="empty-state-icon">📁</div>
+                <div className="empty-state-icon"><FiFolder /></div>
                 <h3>No projects yet</h3>
                 <p>Start creating your first floor plan in the playground!</p>
                 <Link to="/playground" className="empty-state-btn">
-                  <span>🎨</span> Create Project
+                  <FiEdit3 /> Create Project
                 </Link>
               </div>
             )}
@@ -183,11 +184,11 @@ export default function History() {
               </div>
             ) : (
               <div className="empty-state">
-                <div className="empty-state-icon">📊</div>
+                <div className="empty-state-icon"><FiBarChart /></div>
                 <h3>No activity yet</h3>
                 <p>Your activity history will appear here once you start creating and editing projects.</p>
                 <Link to="/playground" className="empty-state-btn">
-                  <span>🎨</span> Get Started
+                  <FiEdit3 /> Get Started
                 </Link>
               </div>
             )}

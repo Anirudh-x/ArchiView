@@ -64,6 +64,15 @@ export interface Furniture {
   scale: { x: number; y: number; z: number };
 }
 
+export interface BackgroundImage {
+  dataUrl: string;
+  width: number;
+  height: number;
+  opacity: number;
+  position: Point;
+  scale: number;
+}
+
 export interface FloorPlan {
   walls: Wall[];
   doors: Door[];
@@ -72,6 +81,7 @@ export interface FloorPlan {
   furniture: Furniture[];
   gridSize: number;
   scale: number;
+  backgroundImage?: BackgroundImage;
 }
 
 export type DrawingTool = 'select' | 'wall' | 'door' | 'window' | 'delete' | 'room' | 'furniture';

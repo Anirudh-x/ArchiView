@@ -69,6 +69,18 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
   const [mousePos, setMousePos] = useState<Point>({ x: 0, y: 0 });
   const [canvasSize, setCanvasSize] = useState({ width: 800, height: 600 });
   const [showFurniturePanel, setShowFurniturePanel] = useState(false);
+  const [backgroundImageEl, setBackgroundImageEl] = useState<HTMLImageElement | null>(null);
+
+  // Load background image when floorPlan.backgroundImage changes
+  useEffect(() => {
+    if (floorPlan.backgroundImage?.dataUrl) {
+      const img = new Image();
+      img.onload = () => setBackgroundImageEl(img);
+      img.src = floorPlan.backgroundImage.dataUrl;
+    } else {
+      setBackgroundImageEl(null);
+    }
+  }, [floorPlan.backgroundImage?.dataUrl]);
 
   // Resize canvas to fit container
   useEffect(() => {
@@ -117,6 +129,23 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
       ctx.moveTo(0, y);
       ctx.lineTo(canvas.width, y);
       ctx.stroke();
+    }
+
+    // Draw background image if present
+    if (backgroundImageEl && floorPlan.backgroundImage) {
+      ctx.save();
+      ctx.globalAlpha = floorPlan.backgroundImage.opacity;
+      const bgImg = floorPlan.backgroundImage;
+      const scaledWidth = bgImg.width * bgImg.scale;
+      const scaledHeight = bgImg.height * bgImg.scale;
+      ctx.drawImage(
+        backgroundImageEl,
+        bgImg.position.x,
+        bgImg.position.y,
+        scaledWidth,
+        scaledHeight
+      );
+      ctx.restore();
     }
 
     // Draw walls
@@ -224,7 +253,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
     ctx.lineTo(mousePos.x, mousePos.y + 10);
     ctx.stroke();
 
-  }, [floorPlan, editorState, mousePos, canvasSize, theme]);
+  }, [floorPlan, editorState, mousePos, canvasSize, theme, backgroundImageEl]);
 
   const getMousePosition = useCallback((e: React.MouseEvent<HTMLCanvasElement>): Point => {
     const canvas = canvasRef.current;
@@ -607,6 +636,126 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
                   </button>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Background Image Controls */}
+      {floorPlan.backgroundImage && (
+        <div className="background-controls">
+          <div className="background-controls-header">
+            <h3>📷 Background Image</h3>
+            <button
+              className="remove-bg-btn"
+              onClick={() => onChange({ ...floorPlan, backgroundImage: undefined })}
+              title="Remove background"
+            >
+              ×
+            </button>
+          </div>
+          <div className="background-control-item">
+            <label>Opacity: {Math.round(floorPlan.backgroundImage.opacity * 100)}%</label>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={floorPlan.backgroundImage.opacity * 100}
+              onChange={(e) => {
+                const newOpacity = Number(e.target.value) / 100;
+                onChange({
+                  ...floorPlan,
+                  backgroundImage: { ...floorPlan.backgroundImage!, opacity: newOpacity },
+                });
+              }}
+            />
+          </div>
+          <div className="background-control-item">
+            <label>Scale: {Math.round(floorPlan.backgroundImage.scale * 100)}%</label>
+            <input
+              type="range"
+              min="10"
+              max="200"
+              value={floorPlan.backgroundImage.scale * 100}
+              onChange={(e) => {
+                const newScale = Number(e.target.value) / 100;
+                onChange({
+                  ...floorPlan,
+                  backgroundImage: { ...floorPlan.backgroundImage!, scale: newScale },
+                });
+              }}
+            />
+          </div>
+          <div className="background-control-item position-controls">
+            <label>Position:</label>
+            <div className="position-buttons">
+              <button
+                onClick={() =>
+                  onChange({
+                    ...floorPlan,
+                    backgroundImage: {
+                      ...floorPlan.backgroundImage!,
+                      position: { ...floorPlan.backgroundImage!.position, y: floorPlan.backgroundImage!.position.y - 20 },
+                    },
+                  })
+                }
+              >
+                ↑
+              </button>
+              <div className="horizontal-btns">
+                <button
+                  onClick={() =>
+                    onChange({
+                      ...floorPlan,
+                      backgroundImage: {
+                        ...floorPlan.backgroundImage!,
+                        position: { ...floorPlan.backgroundImage!.position, x: floorPlan.backgroundImage!.position.x - 20 },
+                      },
+                    })
+                  }
+                >
+                  ←
+                </button>
+                <button
+                  onClick={() =>
+                    onChange({
+                      ...floorPlan,
+                      backgroundImage: {
+                        ...floorPlan.backgroundImage!,
+                        position: { x: 0, y: 0 },
+                      },
+                    })
+                  }
+                >
+                  ⊙
+                </button>
+                <button
+                  onClick={() =>
+                    onChange({
+                      ...floorPlan,
+                      backgroundImage: {
+                        ...floorPlan.backgroundImage!,
+                        position: { ...floorPlan.backgroundImage!.position, x: floorPlan.backgroundImage!.position.x + 20 },
+                      },
+                    })
+                  }
+                >
+                  →
+                </button>
+              </div>
+              <button
+                onClick={() =>
+                  onChange({
+                    ...floorPlan,
+                    backgroundImage: {
+                      ...floorPlan.backgroundImage!,
+                      position: { ...floorPlan.backgroundImage!.position, y: floorPlan.backgroundImage!.position.y + 20 },
+                    },
+                  })
+                }
+              >
+                ↓
+              </button>
             </div>
           </div>
         </div>
