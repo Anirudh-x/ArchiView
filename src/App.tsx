@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { useTheme } from './context/ThemeContext';
 import Landing from './pages/Landing';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import Home from './pages/Home';
 import Playground from './pages/Playground';
 import History from './pages/History';
@@ -61,6 +63,22 @@ function AppContent() {
           element={
             <PublicRoute>
               <Landing />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicRoute>
+              <Register />
             </PublicRoute>
           }
         />

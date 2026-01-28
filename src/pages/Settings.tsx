@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FiCheck, FiX, FiEdit3, FiMoon, FiSave, FiSettings, FiSun } from 'react-icons/fi';
+import { FiCheck, FiX, FiEdit3, FiMoon, FiSave, FiSettings, FiSun, FiUser, FiLock, FiShield, FiEye, FiEyeOff, FiKey, FiBarChart2 } from 'react-icons/fi';
+import { RiRobot2Line } from 'react-icons/ri';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import Navbar from '../components/Navbar';
@@ -108,7 +109,7 @@ export default function Settings() {
         {/* Profile Section */}
         <div className="settings-section">
           <div className="settings-section-header">
-            <span className="settings-section-icon">👤</span>
+            <span className="settings-section-icon"><FiUser /></span>
             <h2>Profile Information</h2>
           </div>
           <div className="settings-section-body">
@@ -161,7 +162,7 @@ export default function Settings() {
         {/* Security Section */}
         <div className="settings-section">
           <div className="settings-section-header">
-            <span className="settings-section-icon">🔒</span>
+            <span className="settings-section-icon"><FiLock /></span>
             <h2>Security</h2>
           </div>
           <div className="settings-section-body">
@@ -225,7 +226,7 @@ export default function Settings() {
                     className="settings-btn settings-btn-primary"
                     disabled={isLoading}
                   >
-                    {isLoading ? 'Updating...' : '🔐 Update Password'}
+                    {isLoading ? 'Updating...' : <><FiShield /> Update Password</>}
                   </button>
                   <button
                     type="button"
@@ -278,7 +279,7 @@ export default function Settings() {
         {/* AI Integration Section */}
         <div className="settings-section">
           <div className="settings-section-header">
-            <span className="settings-section-icon">🤖</span>
+            <span className="settings-section-icon"><RiRobot2Line /></span>
             <h2>AI Integration</h2>
           </div>
           <div className="settings-section-body">
@@ -300,7 +301,7 @@ export default function Settings() {
                   className="api-key-toggle"
                   onClick={() => setShowApiKey(!showApiKey)}
                 >
-                  {showApiKey ? '🙈' : '👁️'}
+                  {showApiKey ? <FiEyeOff /> : <FiEye />}
                 </button>
               </div>
               <div className="btn-group" style={{ marginTop: '1rem' }}>
@@ -319,7 +320,7 @@ export default function Settings() {
                   rel="noopener noreferrer"
                   className="settings-btn settings-btn-secondary"
                 >
-                  🔑 Get API Key
+                  <FiKey /> Get API Key
                 </a>
               </div>
               <p className="form-help" style={{ marginTop: '0.5rem' }}>
@@ -332,7 +333,7 @@ export default function Settings() {
         {/* Account Section */}
         <div className="settings-section">
           <div className="settings-section-header">
-            <span className="settings-section-icon">📊</span>
+            <span className="settings-section-icon"><FiBarChart2 /></span>
             <h2>Account Information</h2>
           </div>
           <div className="settings-section-body">

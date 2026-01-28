@@ -1,6 +1,20 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FiEdit3, FiCalendar, FiRefreshCw, FiDownload, FiFolder, FiBarChart } from 'react-icons/fi';
+import {
+  FiEdit3,
+  FiCalendar,
+  FiRefreshCw,
+  FiDownload,
+  FiFolder,
+  FiBarChart,
+  FiTrash2,
+  FiHome,
+  FiPlus,
+  FiEdit,
+  FiUpload,
+  FiFileText,
+  FiActivity
+} from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import './History.css';
@@ -68,12 +82,12 @@ export default function History() {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'create': return '✨';
-      case 'edit': return '✏️';
-      case 'export': return '📤';
-      case 'import': return '📥';
-      case 'delete': return '🗑️';
-      default: return '📋';
+      case 'create': return <FiPlus />;
+      case 'edit': return <FiEdit />;
+      case 'export': return <FiUpload />;
+      case 'import': return <FiDownload />;
+      case 'delete': return <FiTrash2 />;
+      default: return <FiFileText />;
     }
   };
 
@@ -94,7 +108,7 @@ export default function History() {
 
       <div className="history-content">
         <div className="history-header">
-          <h1>📋 History</h1>
+          <h1><FiFolder /> History</h1>
           <p>View and manage your floor plan projects and activity</p>
         </div>
 
@@ -103,13 +117,13 @@ export default function History() {
             className={`history-tab ${activeTab === 'projects' ? 'active' : ''}`}
             onClick={() => setActiveTab('projects')}
           >
-            📁 Projects ({floorPlans.length})
+            <FiFolder /> Projects ({floorPlans.length})
           </button>
           <button
             className={`history-tab ${activeTab === 'activity' ? 'active' : ''}`}
             onClick={() => setActiveTab('activity')}
           >
-            📊 Activity ({history.length})
+            <FiActivity /> Activity ({history.length})
           </button>
         </div>
 
@@ -119,7 +133,7 @@ export default function History() {
               <div className="projects-grid">
                 {floorPlans.map((project) => (
                   <div key={project.id} className="project-card">
-                    <div className="project-thumbnail">🏠</div>
+                    <div className="project-thumbnail"><FiHome /></div>
                     <div className="project-body">
                       <h3>{project.name}</h3>
                       <div className="project-meta">
@@ -143,7 +157,7 @@ export default function History() {
                           className="project-btn project-btn-danger"
                           onClick={() => handleDeleteProject(project.id, project.name)}
                         >
-                          <span>🗑️</span>
+                          <FiTrash2 />
                         </button>
                       </div>
                     </div>

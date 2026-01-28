@@ -1,6 +1,16 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { FiEdit3, FiSave } from 'react-icons/fi';
+import {
+  FiEdit3,
+  FiSave,
+  FiEdit,
+  FiBox,
+  FiRefreshCcw,
+  FiUser,
+  FiFolder,
+  FiUpload,
+  FiTrash2
+} from 'react-icons/fi';
 import FloorPlanEditor from '../components/FloorPlanEditor';
 import Scene3D from '../components/Scene3D';
 import Navbar from '../components/Navbar';
@@ -285,14 +295,14 @@ export default function Playground() {
             className={`view-tab ${viewMode === 'editor' ? 'active' : ''}`}
             onClick={() => setViewMode('editor')}
           >
-            <span>✏️</span>
+            <span><FiEdit /></span>
             <span>2D Editor</span>
           </button>
           <button
             className={`view-tab ${viewMode === '3d' ? 'active' : ''}`}
             onClick={() => setViewMode('3d')}
           >
-            <span>🎮</span>
+            <span><FiBox /></span>
             <span>3D View</span>
           </button>
         </div>
@@ -303,28 +313,28 @@ export default function Playground() {
               className={`mode-btn ${controlMode === 'orbit' ? 'active' : ''}`}
               onClick={() => setControlMode('orbit')}
             >
-              🔄 Orbit
+              <FiRefreshCcw /> Orbit
             </button>
             <button
               className={`mode-btn ${controlMode === 'firstPerson' ? 'active' : ''}`}
               onClick={() => setControlMode('firstPerson')}
             >
-              🚶 Walk
+              <FiUser /> Walk
             </button>
           </div>
         )}
 
         <div className="editor-actions">
           <button className="editor-btn" onClick={handleImport}>
-            <span>📂</span>
+            <span><FiFolder /></span>
             <span>Import</span>
           </button>
           <button className="editor-btn" onClick={handleExport}>
-            <span>📤</span>
+            <span><FiUpload /></span>
             <span>Export</span>
           </button>
           <button className="editor-btn danger" onClick={handleClear}>
-            <span>🗑️</span>
+            <span><FiTrash2 /></span>
             <span>Clear</span>
           </button>
           <button className="editor-btn primary" onClick={() => setShowSaveModal(true)}>

@@ -54,7 +54,23 @@ export type FurnitureType =
   | 'toilet'
   | 'bathtub'
   | 'plant'
-  | 'rug';
+  | 'rug'
+  | 'wardrobe'
+  | 'diningtable'
+  | 'coffeetable'
+  | 'armchair'
+  | 'ottoman'
+  | 'dresser'
+  | 'nightstand'
+  | 'mirror'
+  | 'washer'
+  | 'dryer'
+  | 'dishwasher'
+  | 'microwave'
+  | 'shower'
+  | 'fireplace'
+  | 'piano'
+  | 'aquarium';
 
 export interface Furniture {
   id: string;
