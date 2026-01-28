@@ -1,7 +1,21 @@
 
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiEdit3, FiList, FiFolder, FiEdit, FiUpload, FiCalendar, FiHome } from 'react-icons/fi';
+import {
+  FiEdit3,
+  FiList,
+  FiFolder,
+  FiEdit,
+  FiUpload,
+  FiCalendar,
+  FiHome,
+  FiZap,
+  FiPlus,
+  FiDownload,
+  FiBookOpen,
+  FiTool
+} from 'react-icons/fi';
+import { HiLightBulb } from 'react-icons/hi';
 import Navbar from '../components/Navbar';
 import './Home.css';
 
@@ -101,7 +115,7 @@ export default function Home() {
           </div>
         ) : (
           <div className="empty-projects">
-            <div className="empty-projects-icon">🏗️</div>
+            <div className="empty-projects-icon"><FiTool /></div>
             <h3>No projects yet</h3>
             <p>Start creating your first floor plan in the playground!</p>
             <Link to="/playground" className="hero-btn hero-btn-primary">
@@ -113,24 +127,24 @@ export default function Home() {
 
       <section className="quick-actions">
         <div className="section-header">
-          <h2>⚡ Quick Actions</h2>
+          <h2><FiZap /> Quick Actions</h2>
         </div>
 
         <div className="actions-grid">
           <Link to="/playground" className="action-card">
-            <div className="action-icon create">✨</div>
+            <div className="action-icon create"><FiPlus /></div>
             <h3>Create New Project</h3>
             <p>Start with a blank canvas and bring your ideas to life.</p>
           </Link>
 
           <Link to="/playground" state={{ openImport: true }} className="action-card">
-            <div className="action-icon import">📥</div>
+            <div className="action-icon import"><FiDownload /></div>
             <h3>Import Floor Plan</h3>
             <p>Load a previously exported JSON file to continue editing.</p>
           </Link>
 
           <Link to="/about" className="action-card">
-            <div className="action-icon explore">🎓</div>
+            <div className="action-icon explore"><FiBookOpen /></div>
             <h3>Learn More</h3>
             <p>Discover tips and features to make the most of ArchiView.</p>
           </Link>
@@ -139,7 +153,7 @@ export default function Home() {
 
       <section className="tips-section">
         <div className="tips-content">
-          <h2>💡 Pro Tips</h2>
+          <h2><HiLightBulb /> Pro Tips</h2>
           <div className="tips-grid">
             <div className="tip-card">
               <div className="tip-number">1</div>

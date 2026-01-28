@@ -162,14 +162,16 @@
   top: 20px;
   left: 20px;
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
   background: var(--panel-bg);
   backdrop-filter: blur(10px);
   border: 1px solid var(--panel-border);
   border-radius: 12px;
-  padding: 8px;
+  padding: 10px;
   z-index: 100;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
 }
 
 .edit-btn {
@@ -285,4 +287,94 @@
   font-size: 11px;
   color: var(--text-secondary);
   text-align: center;
+}
+
+/* Crosshair for first-person mode */
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.crosshair-dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.crosshair-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.crosshair-top,
+.crosshair-bottom {
+  width: 2px;
+  height: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.crosshair-top {
+  bottom: calc(50% + 6px);
+}
+
+.crosshair-bottom {
+  top: calc(50% + 6px);
+}
+
+.crosshair-left,
+.crosshair-right {
+  width: 10px;
+  height: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.crosshair-left {
+  right: calc(50% + 6px);
+}
+
+.crosshair-right {
+  left: calc(50% + 6px);
+}
+
+/* Tool hint */
+.tool-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: var(--text-primary);
+  font-size: 14px;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }

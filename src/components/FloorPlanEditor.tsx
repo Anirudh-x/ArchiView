@@ -1,6 +1,48 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import type { FloorPlan, Wall, Door, Window, Point, DrawingTool, EditorState, Furniture, FurnitureType, Theme } from '../types/floorplan';
 import { generateId, snapToGrid, findClosestWall, getPointOnWall, getWallAngle } from '../utils/geometry';
+import {
+  FiMousePointer,
+  FiTrash2,
+  FiFile,
+  FiDelete,
+  FiGrid,
+  FiImage
+} from 'react-icons/fi';
+import {
+  GiBrickWall,
+  GiDoor,
+  GiWindow,
+  GiSofa,
+  GiTable,
+  GiOfficeChair,
+  GiBed,
+  GiLockers,
+  GiRetroController,
+  GiCeilingLight,
+  GiBookshelf,
+  GiDesk,
+  GiGasStove,
+  GiWashingMachine,
+  GiBathtub,
+  GiPlantsAndAnimals,
+  GiMirrorMirror,
+  GiFireplace,
+  GiGrandPiano,
+  GiDrippingTube
+} from 'react-icons/gi';
+import {
+  MdTableRestaurant,
+  MdChair,
+  MdMicrowave,
+  MdOutlineTableBar,
+  MdOutlineWeekend,
+  MdRectangle
+} from 'react-icons/md';
+import { TbArmchair, TbWashDryclean, TbFridge } from 'react-icons/tb';
+import { BiCloset } from 'react-icons/bi';
+import { LuBath } from 'react-icons/lu';
+import { FaToilet } from 'react-icons/fa6';
 import './FloorPlanEditor.css';
 
 interface FloorPlanEditorProps {
@@ -18,23 +60,40 @@ const WINDOW_WIDTH = 1.2; // meters
 const WINDOW_HEIGHT = 1.2; // meters
 const WINDOW_ELEVATION = 0.9; // meters from floor
 
-const FURNITURE_ICONS: Record<FurnitureType, string> = {
-  sofa: '🛋️',
-  table: '🪑',
-  chair: '💺',
-  bed: '🛏️',
-  cabinet: '🗄️',
-  tv: '📺',
-  lamp: '💡',
-  bookshelf: '📚',
-  desk: '🖥️',
-  refrigerator: '🧊',
-  stove: '🍳',
-  sink: '🚰',
-  toilet: '🚽',
-  bathtub: '🛁',
-  plant: '🌿',
-  rug: '🟫',
+// Icon components for furniture - using React Icons
+const FURNITURE_ICON_COMPONENTS: Record<FurnitureType, React.ComponentType> = {
+  sofa: GiSofa,
+  table: GiTable,
+  chair: GiOfficeChair,
+  bed: GiBed,
+  cabinet: GiLockers,
+  tv: GiRetroController,
+  lamp: GiCeilingLight,
+  bookshelf: GiBookshelf,
+  desk: GiDesk,
+  refrigerator: TbFridge,
+  stove: GiGasStove,
+  sink: GiDrippingTube,
+  toilet: FaToilet,
+  bathtub: GiBathtub,
+  plant: GiPlantsAndAnimals,
+  rug: MdRectangle,
+  wardrobe: BiCloset,
+  diningtable: MdTableRestaurant,
+  coffeetable: MdOutlineTableBar,
+  armchair: TbArmchair,
+  ottoman: MdOutlineWeekend,
+  dresser: GiLockers,
+  nightstand: MdChair,
+  mirror: GiMirrorMirror,
+  washer: GiWashingMachine,
+  dryer: TbWashDryclean,
+  dishwasher: GiWashingMachine,
+  microwave: MdMicrowave,
+  shower: LuBath,
+  fireplace: GiFireplace,
+  piano: GiGrandPiano,
+  aquarium: GiDrippingTube,
 };
 
 const FURNITURE_SIZES: Record<FurnitureType, { width: number; height: number }> = {
@@ -54,6 +113,22 @@ const FURNITURE_SIZES: Record<FurnitureType, { width: number; height: number }> 
   bathtub: { width: 30, height: 60 },
   plant: { width: 15, height: 15 },
   rug: { width: 50, height: 40 },
+  wardrobe: { width: 50, height: 25 },
+  diningtable: { width: 60, height: 40 },
+  coffeetable: { width: 35, height: 25 },
+  armchair: { width: 30, height: 30 },
+  ottoman: { width: 25, height: 25 },
+  dresser: { width: 40, height: 20 },
+  nightstand: { width: 20, height: 20 },
+  mirror: { width: 30, height: 5 },
+  washer: { width: 25, height: 25 },
+  dryer: { width: 25, height: 25 },
+  dishwasher: { width: 25, height: 25 },
+  microwave: { width: 20, height: 15 },
+  shower: { width: 35, height: 35 },
+  fireplace: { width: 50, height: 20 },
+  piano: { width: 55, height: 25 },
+  aquarium: { width: 40, height: 15 },
 };
 
 const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, theme }) => {
@@ -203,12 +278,13 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
       ctx.fillRect(-size.width / 2, -size.height / 2, size.width, size.height);
       ctx.strokeRect(-size.width / 2, -size.height / 2, size.width, size.height);
 
-      // Draw furniture icon
-      ctx.font = '20px Arial';
+      // Draw furniture label (abbreviated)
+      ctx.font = 'bold 10px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = theme === 'dark' ? '#ffffff' : '#1a1a1a';
-      ctx.fillText(FURNITURE_ICONS[furniture.type], 0, 0);
+      const label = furniture.type.slice(0, 3).toUpperCase();
+      ctx.fillText(label, 0, 0);
 
       ctx.restore();
     });
@@ -235,11 +311,12 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
       ctx.lineWidth = 2;
       ctx.fillRect(-size.width / 2, -size.height / 2, size.width, size.height);
       ctx.strokeRect(-size.width / 2, -size.height / 2, size.width, size.height);
-      ctx.font = '20px Arial';
+      ctx.font = 'bold 10px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = theme === 'dark' ? '#ffffff' : '#1a1a1a';
-      ctx.fillText(FURNITURE_ICONS[editorState.selectedFurnitureType], 0, 0);
+      const label = editorState.selectedFurnitureType.slice(0, 3).toUpperCase();
+      ctx.fillText(label, 0, 0);
       ctx.restore();
     }
 
@@ -483,7 +560,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             onClick={() => setTool('select')}
             title="Select (S)"
           >
-            <span>👆</span>
+            <span className="tool-icon"><FiMousePointer /></span>
             Select
           </button>
           <button
@@ -491,7 +568,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             onClick={() => setTool('wall')}
             title="Draw Wall (W)"
           >
-            <span>🧱</span>
+            <span className="tool-icon"><GiBrickWall /></span>
             Wall
           </button>
           <button
@@ -499,7 +576,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             onClick={() => setTool('door')}
             title="Add Door (D)"
           >
-            <span>🚪</span>
+            <span className="tool-icon"><GiDoor /></span>
             Door
           </button>
           <button
@@ -507,7 +584,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             onClick={() => setTool('window')}
             title="Add Window (N)"
           >
-            <span>🪟</span>
+            <span className="tool-icon"><GiWindow /></span>
             Window
           </button>
           <button
@@ -518,7 +595,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             }}
             title="Add Furniture (F)"
           >
-            <span>🛋️</span>
+            <span className="tool-icon"><GiSofa /></span>
             Furniture
           </button>
           <button
@@ -526,17 +603,17 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             onClick={() => setTool('delete')}
             title="Delete (X)"
           >
-            <span>🗑️</span>
+            <span className="tool-icon"><FiTrash2 /></span>
             Delete
           </button>
         </div>
         <div className="tool-group">
           <button className="tool-btn" onClick={loadSamplePlan} title="Load Sample">
-            <span>📋</span>
+            <span className="tool-icon"><FiFile /></span>
             Sample
           </button>
           <button className="tool-btn danger" onClick={clearAll} title="Clear All">
-            <span>🧹</span>
+            <span className="tool-icon"><FiDelete /></span>
             Clear
           </button>
         </div>
@@ -549,6 +626,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
                 setEditorState((prev) => ({ ...prev, snapToGrid: e.target.checked }))
               }
             />
+            <FiGrid />
             Snap to Grid
           </label>
         </div>
@@ -565,76 +643,145 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
             <div className="furniture-category">
               <h4>Living Room</h4>
               <div className="furniture-items">
-                {(['sofa', 'table', 'chair', 'tv', 'lamp', 'bookshelf', 'rug'] as FurnitureType[]).map((type) => (
-                  <button
-                    key={type}
-                    className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
-                    onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
-                  >
-                    <span>{FURNITURE_ICONS[type]}</span>
-                    <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
-                  </button>
-                ))}
+                {(['sofa', 'armchair', 'coffeetable', 'tv', 'bookshelf', 'rug', 'fireplace'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1).replace(/([A-Z])/g, ' $1')}</label>
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="furniture-category">
               <h4>Bedroom</h4>
               <div className="furniture-items">
-                {(['bed', 'cabinet', 'desk', 'lamp'] as FurnitureType[]).map((type) => (
-                  <button
-                    key={type}
-                    className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
-                    onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
-                  >
-                    <span>{FURNITURE_ICONS[type]}</span>
-                    <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
-                  </button>
-                ))}
+                {(['bed', 'wardrobe', 'dresser', 'nightstand', 'mirror', 'lamp'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="furniture-category">
+              <h4>Dining Room</h4>
+              <div className="furniture-items">
+                {(['diningtable', 'chair', 'cabinet'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1).replace('diningtable', 'Dining Table')}</label>
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="furniture-category">
               <h4>Kitchen</h4>
               <div className="furniture-items">
-                {(['refrigerator', 'stove', 'sink', 'table', 'chair'] as FurnitureType[]).map((type) => (
-                  <button
-                    key={type}
-                    className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
-                    onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
-                  >
-                    <span>{FURNITURE_ICONS[type]}</span>
-                    <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
-                  </button>
-                ))}
+                {(['refrigerator', 'stove', 'sink', 'dishwasher', 'microwave', 'table', 'chair'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="furniture-category">
               <h4>Bathroom</h4>
               <div className="furniture-items">
-                {(['toilet', 'bathtub', 'sink'] as FurnitureType[]).map((type) => (
-                  <button
-                    key={type}
-                    className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
-                    onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
-                  >
-                    <span>{FURNITURE_ICONS[type]}</span>
-                    <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
-                  </button>
-                ))}
+                {(['toilet', 'bathtub', 'shower', 'sink'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="furniture-category">
+              <h4>Office</h4>
+              <div className="furniture-items">
+                {(['desk', 'chair', 'bookshelf', 'lamp'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="furniture-category">
+              <h4>Laundry</h4>
+              <div className="furniture-items">
+                {(['washer', 'dryer'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="furniture-category">
               <h4>Decor</h4>
               <div className="furniture-items">
-                {(['plant', 'rug', 'lamp'] as FurnitureType[]).map((type) => (
-                  <button
-                    key={type}
-                    className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
-                    onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
-                  >
-                    <span>{FURNITURE_ICONS[type]}</span>
-                    <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
-                  </button>
-                ))}
+                {(['plant', 'rug', 'lamp', 'mirror', 'piano', 'aquarium'] as FurnitureType[]).map((type) => {
+                  const IconComponent = FURNITURE_ICON_COMPONENTS[type];
+                  return (
+                    <button
+                      key={type}
+                      className={`furniture-item ${editorState.selectedFurnitureType === type ? 'active' : ''}`}
+                      onClick={() => setEditorState((prev) => ({ ...prev, selectedFurnitureType: type }))}
+                    >
+                      <span className="furniture-icon"><IconComponent /></span>
+                      <label>{type.charAt(0).toUpperCase() + type.slice(1)}</label>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -645,7 +792,7 @@ const FloorPlanEditor: React.FC<FloorPlanEditorProps> = ({ floorPlan, onChange, 
       {floorPlan.backgroundImage && (
         <div className="background-controls">
           <div className="background-controls-header">
-            <h3>📷 Background Image</h3>
+            <h3><FiImage /> Background Image</h3>
             <button
               className="remove-bg-btn"
               onClick={() => onChange({ ...floorPlan, backgroundImage: undefined })}

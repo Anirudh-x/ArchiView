@@ -2,6 +2,17 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import {
+  FiHome,
+  FiPenTool,
+  FiFolder,
+  FiSettings,
+  FiInfo,
+  FiMoon,
+  FiSun,
+  FiLogOut
+} from 'react-icons/fi';
+import { BsBuilding } from 'react-icons/bs';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -42,36 +53,36 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/home" className="navbar-brand">
-        <div className="navbar-logo">🏛️</div>
+        <div className="navbar-logo"><BsBuilding /></div>
         ArchiView
       </Link>
 
       <div className="navbar-nav">
         <Link to="/home" className={`nav-link ${isActive('/home') ? 'active' : ''}`}>
-          <span className="nav-icon">🏠</span>
+          <span className="nav-icon"><FiHome /></span>
           <span>Home</span>
         </Link>
         <Link to="/playground" className={`nav-link ${isActive('/playground') ? 'active' : ''}`}>
-          <span className="nav-icon">🎨</span>
+          <span className="nav-icon"><FiPenTool /></span>
           <span>Playground</span>
         </Link>
         <Link to="/history" className={`nav-link ${isActive('/history') ? 'active' : ''}`}>
-          <span className="nav-icon">📋</span>
+          <span className="nav-icon"><FiFolder /></span>
           <span>History</span>
         </Link>
         <Link to="/settings" className={`nav-link ${isActive('/settings') ? 'active' : ''}`}>
-          <span className="nav-icon">⚙️</span>
+          <span className="nav-icon"><FiSettings /></span>
           <span>Settings</span>
         </Link>
         <Link to="/about" className={`nav-link ${isActive('/about') ? 'active' : ''}`}>
-          <span className="nav-icon">ℹ️</span>
+          <span className="nav-icon"><FiInfo /></span>
           <span>About</span>
         </Link>
       </div>
 
       <div className="navbar-actions">
         <button className="theme-toggle" onClick={toggleTheme} title="Toggle theme">
-          {theme === 'light' ? '🌙' : '☀️'}
+          {theme === 'light' ? <FiMoon /> : <FiSun />}
         </button>
 
         <div className="user-menu" ref={dropdownRef}>
@@ -95,7 +106,7 @@ export default function Navbar() {
                   className="dropdown-item"
                   onClick={() => setDropdownOpen(false)}
                 >
-                  <span>⚙️</span>
+                  <span><FiSettings /></span>
                   Settings
                 </Link>
                 <Link
@@ -103,12 +114,12 @@ export default function Navbar() {
                   className="dropdown-item"
                   onClick={() => setDropdownOpen(false)}
                 >
-                  <span>📋</span>
+                  <span><FiFolder /></span>
                   My Projects
                 </Link>
                 <div className="dropdown-divider" />
                 <button className="dropdown-item danger" onClick={handleLogout}>
-                  <span>🚪</span>
+                  <span><FiLogOut /></span>
                   Sign Out
                 </button>
               </>
